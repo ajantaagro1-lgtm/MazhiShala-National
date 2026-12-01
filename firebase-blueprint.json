@@ -1,0 +1,278 @@
+{
+  "entities": {
+    "SchoolConfig": {
+      "title": "SchoolConfig",
+      "description": "Protected school administration security and roster metadata.",
+      "type": "object",
+      "properties": {
+        "configType": {
+          "type": "string",
+          "enum": ["PIN", "ROSTER"],
+          "description": "Configuration document type."
+        },
+        "pinHash": {
+          "type": "string",
+          "description": "SHA-256 hex digest of the admin password."
+        },
+        "adminUids": {
+          "type": "array",
+          "description": "Bounded list of active admin UIDs."
+        },
+        "adminEmails": {
+          "type": "array",
+          "description": "Bounded list of active admin emails."
+        },
+        "updatedByUid": {
+          "type": "string",
+          "description": "UID of admin who last updated config."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["configType", "updatedByUid", "createdAt", "updatedAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Verified administrator account record.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "pinHash": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "pinHash", "createdAt", "updatedAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user portal profile.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "preferredRole": {
+          "type": "string",
+          "enum": ["ADMIN", "TEACHER", "PARENT"]
+        },
+        "linkedTeacherId": { "type": "string" },
+        "linkedStudentCode": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "email", "preferredRole", "createdAt", "updatedAt"]
+    },
+    "Teacher": {
+      "title": "Teacher",
+      "description": "Teacher record managed by Admission/Admin user with independent Google login email.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "subject": { "type": "string" },
+        "teacherCode": { "type": "string" },
+        "assignedClasses": { "type": "array" },
+        "active": { "type": "boolean" },
+        "claimedUid": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "allowedEmails": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "name", "email", "phone", "subject", "teacherCode", "assignedClasses", "active", "memberUids", "allowedEmails", "createdAt", "updatedAt"]
+    },
+    "TeacherAccount": {
+      "title": "TeacherAccount",
+      "description": "Verified teacher UID link created when an Admin-registered teacher signs in.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "teacherId": { "type": "string" },
+        "email": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "teacherId", "email", "createdAt", "updatedAt"]
+    },
+    "Student": {
+      "title": "Student",
+      "description": "Student record from Class 1 to Class 12 managed by Admin.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string" },
+        "name": { "type": "string" },
+        "rollNumber": { "type": "integer" },
+        "grade": { "type": "integer" },
+        "division": { "type": "string" },
+        "classKey": { "type": "string" },
+        "studentCode": { "type": "string" },
+        "parentName": { "type": "string" },
+        "parentPhone": { "type": "string" },
+        "parentEmail": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "allowedEmails": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "name", "rollNumber", "grade", "division", "classKey", "studentCode", "parentName", "parentPhone", "parentEmail", "memberUids", "allowedEmails", "createdAt", "updatedAt"]
+    },
+    "TimetableSlot": {
+      "title": "TimetableSlot",
+      "description": "Teacher and class timetable period entry for Grades 1 to 12.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string" },
+        "teacherUid": { "type": "string" },
+        "teacherName": { "type": "string" },
+        "teacherEmail": { "type": "string" },
+        "grade": { "type": "integer" },
+        "division": { "type": "string" },
+        "classKey": { "type": "string" },
+        "dayOfWeek": { "type": "integer" },
+        "dayLabel": { "type": "string" },
+        "periodNumber": { "type": "integer" },
+        "timeSlot": { "type": "string" },
+        "subject": { "type": "string" },
+        "room": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "allowedEmails": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "teacherUid", "teacherName", "teacherEmail", "grade", "division", "classKey", "dayOfWeek", "dayLabel", "periodNumber", "timeSlot", "subject", "room", "memberUids", "allowedEmails", "createdAt", "updatedAt"]
+    },
+    "AttendanceRecord": {
+      "title": "AttendanceRecord",
+      "description": "Daily student attendance entry with parent notification status.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string" },
+        "studentId": { "type": "string" },
+        "studentName": { "type": "string" },
+        "rollNumber": { "type": "integer" },
+        "grade": { "type": "integer" },
+        "division": { "type": "string" },
+        "classKey": { "type": "string" },
+        "dateKey": { "type": "string" },
+        "status": {
+          "type": "string",
+          "enum": ["PRESENT", "ABSENT", "LATE"]
+        },
+        "markedByUid": { "type": "string" },
+        "markedByName": { "type": "string" },
+        "parentNotified": { "type": "boolean" },
+        "parentPhone": { "type": "string" },
+        "parentEmail": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "allowedEmails": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "studentId", "studentName", "rollNumber", "grade", "division", "classKey", "dateKey", "status", "markedByUid", "markedByName", "parentNotified", "parentPhone", "parentEmail", "memberUids", "allowedEmails", "createdAt", "updatedAt"]
+    },
+    "Homework": {
+      "title": "Homework",
+      "description": "Class homework posted by teacher triggering immediate student/parent notification.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string" },
+        "teacherUid": { "type": "string" },
+        "teacherName": { "type": "string" },
+        "grade": { "type": "integer" },
+        "division": { "type": "string" },
+        "classKey": { "type": "string" },
+        "subject": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "dueDate": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "allowedEmails": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "teacherUid", "teacherName", "grade", "division", "classKey", "subject", "title", "description", "dueDate", "memberUids", "allowedEmails", "createdAt", "updatedAt"]
+    },
+    "ParentNotification": {
+      "title": "ParentNotification",
+      "description": "Instant cloud notification for parents and students (absent alerts, homework, school notices).",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string" },
+        "senderUid": { "type": "string" },
+        "senderName": { "type": "string" },
+        "type": {
+          "type": "string",
+          "enum": ["ABSENT_ALERT", "HOMEWORK", "SCHOOL_NOTICE"]
+        },
+        "title": { "type": "string" },
+        "message": { "type": "string" },
+        "grade": { "type": "integer" },
+        "division": { "type": "string" },
+        "classKey": { "type": "string" },
+        "studentId": { "type": "string" },
+        "studentName": { "type": "string" },
+        "parentPhone": { "type": "string" },
+        "readByUids": { "type": "array" },
+        "memberUids": { "type": "array" },
+        "allowedEmails": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "senderUid", "senderName", "type", "title", "message", "grade", "division", "classKey", "readByUids", "memberUids", "allowedEmails", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/school_config/{configId}": {
+      "schema": { "$ref": "#/entities/SchoolConfig" },
+      "description": "Admin security PIN hash and active admin roster."
+    },
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Verified administrator records."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Signed-in user profile and portal preferences."
+    },
+    "/teachers/{teacherId}": {
+      "schema": { "$ref": "#/entities/Teacher" },
+      "description": "Teachers managed by Admission/Admin user."
+    },
+    "/teacher_accounts/{teacherUid}": {
+      "schema": { "$ref": "#/entities/TeacherAccount" },
+      "description": "Verified teacher UID links."
+    },
+    "/students/{studentId}": {
+      "schema": { "$ref": "#/entities/Student" },
+      "description": "Students from Class 1 to Class 12."
+    },
+    "/timetables/{slotId}": {
+      "schema": { "$ref": "#/entities/TimetableSlot" },
+      "description": "Class and teacher timetable periods."
+    },
+    "/attendance_records/{recordId}": {
+      "schema": { "$ref": "#/entities/AttendanceRecord" },
+      "description": "Daily attendance records per student."
+    },
+    "/homeworks/{homeworkId}": {
+      "schema": { "$ref": "#/entities/Homework" },
+      "description": "Homework assignments per class."
+    },
+    "/parent_notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/ParentNotification" },
+      "description": "Real-time notifications for parents and students."
+    }
+  }
+}

@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name">माझीशाळा नॅशनल</string>
+    <string name="app_tagline">शाळा नियोजन, वेळापत्रक, उपस्थिती व पालक सूचना प्रणाली</string>
+    <string name="google_sign_in_cta">Google ने सुरक्षित लॉगिन करा</string>
+    <string name="nav_dashboard">डॅशबोर्ड</string>
+    <string name="nav_attendance">उपस्थिती</string>
+    <string name="nav_timetable">वेळापत्रक</string>
+    <string name="nav_homework">गृहपाठ व सूचना</string>
+    <string name="nav_admin">ऍडमिन</string>
+    <string name="hero_banner_desc">माझीशाळा नॅशनल शाळा इमारत चित्र</string>
+</resources>

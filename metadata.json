@@ -1,0 +1,6 @@
+{
+  "name": "माझीशाळा नॅशनल",
+  "description": "शाळा नियोजन, वेळापत्रक, उपस्थिती, गृहपाठ आणि पालक सूचना प्रणाली (इयत्ता १ ते १२)",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
