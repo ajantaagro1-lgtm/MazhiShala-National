@@ -5,6 +5,10 @@ on:
     branches: [ main, master ]
   workflow_dispatch:
 
+concurrency:
+  group: build-apk-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build-apk:
     runs-on: ubuntu-latest
@@ -20,15 +24,24 @@ jobs:
           java-version: '21'
           distribution: 'temurin'
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-
-      - name: Accept Android SDK licenses and install SDK 36.1
+      - name: Ensure Android SDK 36.1 is installed
         shell: bash
         run: |
           set +o pipefail
-          yes | sdkmanager --licenses >/dev/null 2>&1 || true
-          yes | sdkmanager "platforms;android-36.1" "platform-tools" "build-tools;36.0.0"
+          SDK_DIR="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          export ANDROID_HOME="$SDK_DIR"
+          export ANDROID_SDK_ROOT="$SDK_DIR"
+          SDKMANAGER="$SDK_DIR/cmdline-tools/latest/bin/sdkmanager"
+          if [ ! -x "$SDKMANAGER" ]; then
+            SDKMANAGER="$(command -v sdkmanager || true)"
+          fi
+          echo "Using sdkmanager: $SDKMANAGER"
+          timeout 120 bash -c "yes | \"$SDKMANAGER\" --licenses >/dev/null 2>&1 || true"
+          if [ ! -d "$SDK_DIR/platforms/android-36.1" ]; then
+            timeout 300 bash -c "yes | \"$SDKMANAGER\" \"platforms;android-36.1\" \"build-tools;36.0.0\""
+          fi
+          echo "ANDROID_HOME=$SDK_DIR" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$SDK_DIR" >> "$GITHUB_ENV"
 
       - name: Set up Gradle 9.3.1
         uses: gradle/actions/setup-gradle@v4
@@ -44,7 +57,13 @@ jobs:
 
       - name: Build Debug APK
         shell: bash
-        run: gradle :app:assembleDebug --no-daemon --console=plain < /dev/null
+        run: |
+          gradle :app:assembleDebug \
+            -Dorg.gradle.jvmargs="-Xmx2560m -XX:MaxMetaspaceSize=768m -Dfile.encoding=UTF-8" \
+            --max-workers=2 \
+            --no-configuration-cache \
+            --no-daemon \
+            --console=plain < /dev/null
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
